@@ -880,11 +880,8 @@
         vehicles.forEach(v => {
           const opt = document.createElement('option');
           const label = v.make + ' ' + v.model + ' ' + v.year;
-          const priceStr = formatPrice(v.price);
-          const kmStr = formatKM(v.km);
-          const detail = [priceStr, kmStr].filter(Boolean).join(' · ');
-          opt.value = label + (priceStr ? ' - ' + priceStr : '');
-          opt.textContent = label + (detail ? '  —  ' + detail : '');
+          opt.value = label;
+          opt.textContent = label;
           // Pre-select if matches URL param
           if (paramDec && label.toLowerCase().includes(paramDec)) {
             opt.selected = true;
